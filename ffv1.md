@@ -838,11 +838,11 @@ ESC **MUST NOT** be used if the value can be coded as non-ESC.
 | k   | bits                      | value |
 |:---:|:--------------------------|------:|
 | 0   | ``1``                     | 0     |
-| 0   | ``001``                   | 2     |
+| 0   | ``001``                   | 1     |
 | 2   | ``1 00``                  | 0     |
-| 2   | ``1 10``                  | 2     |
-| 2   | ``01 01``                 | 5     |
-| any | ``000000000000 10000000`` | 139   |
+| 2   | ``1 10``                  | 1     |
+| 2   | ``01 01``                 | -3    |
+| any | ``000000000000 10000000`` | -70   |
 Table: Examples of decoded, signed Golomb Rice codes. {#tableGolombExamples}
 
 #### Run Mode
