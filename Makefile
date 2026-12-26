@@ -16,7 +16,7 @@ $(OUTPUT).md: ffv1.md
 $(OUTPUT-v4).md: ffv1.md 
 	cat rfc_frontmatter.md "$<" rfc_backmatter.md | grep -v "^AART:" | grep -v "^SVGC" | grep -v "{V3}" | sed "s|^AART:||g;s|{V4}||g;s|SVGI:||g;s|@BUILD_DATE@|$(shell date +'%F')|" > $(OUTPUT-v4).md
 
-%.xml: %.md mmark.version-ok xmlstarlet.version-ok pdfcrop.version-ok
+%.xml: %.md mmark.version-ok xmlstarlet.version-ok pdfcrop.version-ok Makefile makesvg svg2src
 	bash makesvg
 	mmark "$<" | sed 's|<date year="undated"></date>|<date>undated</date>|g' > "$@"
 	xmlstarlet edit --inplace --insert "/rfc" --type attr -name sortRefs -v "true" "$@"
